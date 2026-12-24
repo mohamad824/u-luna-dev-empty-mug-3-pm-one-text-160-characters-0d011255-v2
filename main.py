@@ -38,6 +38,7 @@ def write_entry(text: str) -> None:
         with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
             handle.write(text + "\n")
         os.replace(tmp_name, OUTPUT)
+        os.chmod(OUTPUT, 0o644)
     except BaseException:
         Path(tmp_name).unlink(missing_ok=True)
         raise
